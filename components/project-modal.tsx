@@ -19,13 +19,14 @@ export function ProjectModal({ isOpen, onClose, projectName, projectUrl }: Proje
                         Click the button below to view the project.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="flex justify-center mt-4">
+                {/* View Project button disabled */}
+                {/* <div className="flex justify-center mt-4">
                     <Button asChild>
                         <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="flex items-center">
                             View Project <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
                     </Button>
-                </div>
+                </div> */}
             </DialogContent>
         </Dialog>
     )

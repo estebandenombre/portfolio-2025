@@ -25,6 +25,7 @@ export function Navigation() {
 
   const navItems = [
     { href: "#about", label: language === 'es' ? "Sobre Mí" : "About Me" },
+    { href: "#hybrid-localization", label: language === 'es' ? "Sistema Híbrido" : "Hybrid System" },
     { href: "#projects", label: language === 'es' ? "Proyectos" : "Projects" },
     { href: "#skills", label: language === 'es' ? "Habilidades" : "Skills" },
     { href: "#contact", label: language === 'es' ? "Contacto" : "Contact" },

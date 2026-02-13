@@ -73,23 +73,6 @@ export function Projects() {
         color: "from-[#f8f9fa] to-[#ffffff]",
         url: "https://example.com" // Example URL
       },
-      {
-        title: "Sistema de Localización Híbrido",
-        description: "Desarrollé una innovadora solución de localización de activos combinando tecnologías Bluetooth y mioty, logrando una precisión de localización del 95% en entornos industriales complejos.",
-        image: "/location.jpg",
-        tags: ["Bluetooth", "mioty", "Seguimiento de Activos", "Raspberry Pi Pico", "Transceptor SX1280"],
-        color: "from-[#ffffff] to-[#f8f9fa]",
-        details: [
-          "Utilicé un microcontrolador Raspberry Pi Pico para el procesamiento central",
-          "Implementé comunicación de largo alcance con el transceptor SX1280 de Semtech",
-          "Integré tecnología Bluetooth para localización de corto alcance",
-          "Desarrollé algoritmos de fusión de datos para combinar información de múltiples sensores",
-          "Logré una precisión de localización del 95% en entornos industriales complejos",
-          "Optimicé el consumo de energía para una larga duración de la batería"
-        ],
-        url: "https://app-thesis.vercel.app/", // Example URL
-        documentationUrl: "https://riunet.upv.es/handle/10251/211586"
-      },
     ],
     en: [
       {
@@ -132,23 +115,6 @@ export function Projects() {
         tags: ["MySQL", "High Availability", "Performance Optimization"],
         color: "from-[#f8f9fa] to-[#ffffff]",
         url: "https://example.com" // Example URL
-      },
-      {
-        title: "Hybrid Localization System",
-        description: "Developed an innovative asset localization solution combining Bluetooth and mioty technologies, achieving 95% localization accuracy in complex industrial environments.",
-        image: "/location.jpg",
-        tags: ["Bluetooth", "mioty", "Asset Tracking", "Raspberry Pi Pico", "Transceptor SX1280"],
-        color: "from-[#ffffff] to-[#f8f9fa]",
-        details: [
-          "I used a Raspberry Pi Pico microcontroller for central processing",
-          "Implemented long-range communication with the Semtech SX1280 transceiver",
-          "Integrated Bluetooth technology for short-range localization",
-          "Developed data fusion algorithms to combine information from multiple sensors",
-          "Achieved 95% localization accuracy in complex industrial environments",
-          "Optimized power consumption for long battery life"
-        ],
-        url: "https://app-thesis.vercel.app/", // Example URL
-        documentationUrl: "https://riunet.upv.es/handle/10251/211586"
       },
     ]
   }
@@ -206,15 +172,16 @@ export function Projects() {
                       </Badge>
                     ))}
                   </div>
-                  {index === 0 && (
+                  {/* View Project buttons disabled */}
+                  {/* {index === 0 && (
                     <Button
                       onClick={() => setIsWebAppOpen(true)}
                       className="bg-transparent text-[#343a40] hover:bg-[#e9ecef] dark:text-[#f8f9fa] dark:hover:bg-[#495057] border border-[#343a40] dark:border-[#f8f9fa] px-4 py-2 rounded-md transition-colors duration-300"
                     >
                       {language === 'es' ? 'Ver Proyecto' : 'View Project'}
                     </Button>
-                  )}
-                  {index === 3 && (
+                  )} */}
+                  {/* {index === 3 && (
                     <div className="flex space-x-4 mt-4">
                       <Button
                         onClick={() => openInNewTab(project.url)}
@@ -231,7 +198,7 @@ export function Projects() {
                         </Button>
                       )}
                     </div>
-                  )}
+                  )} */}
                 </CardContent>
               </Card>
             </motion.div>

@@ -5,6 +5,7 @@ import { Skills } from "@/components/skills"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { AboutMe } from "@/components/about-me"
+import { HybridLocalization } from "@/components/hybrid-localization"
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <main className="relative">
         <Hero />
         <AboutMe />
+        <HybridLocalization />
         <Projects />
         <Skills />
         <Contact />

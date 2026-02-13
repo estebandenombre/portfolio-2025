@@ -38,6 +38,15 @@ const timeline: Timeline = {
       title: "Educación",
       items: [
         {
+          title: "Máster en Ingeniería de Telecomunicaciones",
+          description: "Universidad Politécnica de Valencia (UPV), España",
+          achievements: [
+            "Asignaturas seleccionadas: IA para Comunicaciones; Ingeniería RF."
+          ],
+          date: "2024–Presente",
+          logo: "/placeholder.svg?height=100&width=100"
+        },
+        {
           title: "Grado en Ingeniería de Tecnologías y Servicios de Telecomunicación",
           description: "Universidad Politécnica de Valencia",
           achievements: [
@@ -65,6 +74,13 @@ const timeline: Timeline = {
       icon: Briefcase,
       title: "Experiencia Profesional",
       items: [
+        {
+          title: "Erasmus para Jóvenes Emprendedores",
+          description: "Luxemburgo",
+          details: "Desarrollo de scripts de Python para adquisición y preprocesamiento de datos que apoyan flujos de trabajo de entrenamiento de ML.",
+          date: "Ago 2025–Sep 2025",
+          logo: "/placeholder.svg?height=100&width=100"
+        },
         {
           title: "Inelcom - Soporte Avanzado/Gestión de Cambios",
           description: "Implementación de soluciones de ciberseguridad y gestión de redes complejas",
@@ -137,6 +153,15 @@ const timeline: Timeline = {
       title: "Education",
       items: [
         {
+          title: "MSc Telecommunications Engineering",
+          description: "Polytechnic University of Valencia (UPV), Spain",
+          achievements: [
+            "Selected coursework: AI for Communications; RF Engineering."
+          ],
+          date: "2024–Present",
+          logo: "/placeholder.svg?height=100&width=100"
+        },
+        {
           title: "Degree in Telecommunications Technologies and Services Engineering",
           description: "Polytechnic University of Valencia",
           achievements: [
@@ -164,6 +189,13 @@ const timeline: Timeline = {
       icon: Briefcase,
       title: "Professional Experience",
       items: [
+        {
+          title: "Erasmus for Young Entrepreneurs",
+          description: "Luxembourg",
+          details: "Developed Python data acquisition and preprocessing scripts supporting ML training workflows.",
+          date: "Aug 2025–Sep 2025",
+          logo: "/placeholder.svg?height=100&width=100"
+        },
         {
           title: "Inelcom - Advanced Support/Change Management",
           description: "Implementation of cybersecurity solutions and management of complex networks",
@@ -233,10 +265,15 @@ const timeline: Timeline = {
 
 export function AboutMe() {
   const { language } = useLanguage();
+  const educationData = timeline[language].find(section => section.id === "education");
+  const experienceData = timeline[language].find(section => section.id === "experience");
+  const certificationsData = timeline[language].find(section => section.id === "certifications");
+  const languagesData = timeline[language].find(section => section.id === "languages");
+  const volunteerData = timeline[language].find(section => section.id === "travel-volunteer");
 
   return (
     <section id="about" className="py-12 sm:py-20 bg-gradient-to-b from-[#f8f9fa] to-[#e9ecef] dark:from-[#1a1d1f] dark:to-[#2a2d2f]">
-      <div className="container px-4 sm:px-6 lg:px-8 mx-auto max-w-5xl">
+      <div className="container px-4 sm:px-6 lg:px-8 mx-auto max-w-[1200px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -244,7 +281,7 @@ export function AboutMe() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-[#343a40] to-[#495057] dark:from-[#f8f9fa] dark:to-[#ced4da]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#343a40] dark:text-[#f8f9fa]">
             {language === 'es' ? 'Sobre Mí' : 'About Me'}
           </h2>
           <p className="text-lg text-[#495057] dark:text-[#adb5bd] max-w-2xl mx-auto">
@@ -254,64 +291,258 @@ export function AboutMe() {
           </p>
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 sm:left-1/2 w-0.5 h-full bg-gradient-to-b from-[#343a40] to-[#495057] dark:from-[#f8f9fa] dark:to-[#ced4da] transform -translate-x-1/2 hidden sm:block sm:shadow-md"></div>
-
-          {timeline[language].map((section, index) => (
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Education Timeline (Left Side - 7 cols) */}
+          <div className="md:col-span-7 space-y-6">
             <motion.div
-              key={section.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`mb-12 sm:mb-16 flex flex-col sm:flex-row ${index % 2 === 0 ? 'sm:flex-row-reverse' : ''}`}
+              transition={{ duration: 0.5 }}
             >
-              <div className="sm:w-[calc(50%-2rem)] flex justify-center items-start">
-                <div className="hidden sm:block absolute left-1/2 w-4 h-4 bg-[#343a40] dark:bg-[#f8f9fa] rounded-full transform -translate-x-1/2 shadow-md"></div>
-                <Card className="w-full bg-[#ffffff]/30 dark:bg-[#2a2d2f]/30 border-0 overflow-hidden shadow-lg backdrop-blur-sm">
-                  <CardContent className="p-4 sm:p-6">
-                    <div className="flex items-center mb-4">
-                      <div className="bg-[#343a40] dark:bg-[#f8f9fa] rounded-full p-2 sm:p-3 mr-3 sm:mr-4">
-                        <section.icon className="h-4 w-4 sm:h-6 sm:w-6 text-[#f8f9fa] dark:text-[#343a40]" />
-                      </div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#343a40] dark:text-[#f8f9fa]">{section.title}</h3>
+              <Card className="bg-white dark:bg-[#2a2d2f] border border-[#e5e7eb] dark:border-[#495057] shadow-sm">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-3 mb-8">
+                    <div className="bg-[#343a40] dark:bg-[#495057] rounded-lg p-2">
+                      <GraduationCap className="h-6 w-6 text-white" />
                     </div>
-                    {section.items.map((item, itemIndex) => (
-                      <div key={itemIndex} className="mb-4">
-                        <h4 className="font-semibold text-[#495057] dark:text-[#ced4da] text-sm sm:text-base">{item.title}</h4>
-                        <p className="text-xs sm:text-sm text-[#6c757d] dark:text-[#adb5bd]">{item.description}</p>
-                        <p className="text-xs text-[#6c757d] dark:text-[#adb5bd] mt-1">{item.date}</p>
-                        {item.achievements && (
-                          <div className="mt-2">
-                            {item.achievements.map((achievement, achIndex) => (
-                              <div key={achIndex} className="flex items-center text-xs sm:text-sm text-[#495057] dark:text-[#ced4da] mt-1">
-                                {section.id === "travel-volunteer" ? (
-                                  <Heart className="h-3 w-3 sm:h-4 sm:w-4 mr-2 text-red-500 flex-shrink-0" />
-                                ) : achievement.includes("FAU") || achievement.includes("Top 50") || achievement.includes("10 mejores") ? (
-                                  <Award className="h-3 w-3 sm:h-4 sm:w-4 mr-2 text-yellow-500 flex-shrink-0" />
-                                ) : (
-                                  <Star className="h-3 w-3 sm:h-4 sm:w-4 mr-2 text-yellow-500 flex-shrink-0" />
-                                )}
-                                <span>{achievement}</span>
-                              </div>
-                            ))}
+                    <h3 className="text-2xl font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                      {educationData?.title || 'Education'}
+                    </h3>
+                  </div>
+                  
+                  {educationData && (
+                    <div className="space-y-10 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-[#e9ecef] dark:before:bg-[#495057]">
+                      {educationData.items.map((item, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0, x: -20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.5, delay: index * 0.1 }}
+                          className="relative pl-10"
+                        >
+                          <div className={`absolute left-0 top-1.5 w-6 h-6 rounded-full border-4 border-white dark:border-[#2a2d2f] z-10 ${
+                            index === 0 ? 'bg-[#343a40] dark:bg-[#495057]' : 'bg-[#adb5bd] dark:bg-[#6c757d]'
+                          }`}></div>
+                          
+                          <div className="flex flex-wrap justify-between items-start mb-1 gap-2">
+                            <h4 className="font-bold text-lg text-[#343a40] dark:text-[#f8f9fa]">{item.title}</h4>
+                            <span className="bg-[#e9ecef] dark:bg-[#495057] px-3 py-1 rounded text-xs font-bold text-[#495057] dark:text-[#adb5bd] whitespace-nowrap">
+                              {item.date}
+                            </span>
                           </div>
-                        )}
-                        {item.details && <p className="text-xs sm:text-sm text-[#6c757d] dark:text-[#adb5bd] mt-2">{item.details}</p>}
-                        {item.tags && (
-                          <div className="flex flex-wrap gap-2 mt-2">
-                            {item.tags}
-                          </div>
-                        )}
+                          
+                          <p className="text-[#343a40] dark:text-[#495057] font-semibold text-sm mb-2 underline decoration-2 underline-offset-4 decoration-[#343a40]/30 dark:decoration-[#495057]/30">
+                            {item.description}
+                          </p>
+                          
+                          {item.achievements && item.achievements.length > 0 && (
+                            <div className="space-y-2">
+                              {item.achievements.map((achievement, achIndex) => (
+                                <div
+                                  key={achIndex}
+                                  className="text-[#495057] dark:text-[#adb5bd] text-sm bg-[#f8f9fa] dark:bg-[#343a40] p-3 rounded-lg border-l-4 border-[#343a40] dark:border-[#495057]"
+                                >
+                                  {achievement.includes("Selected coursework") || achievement.includes("Asignaturas seleccionadas") ? (
+                                    <>
+                                      <span className="font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                                        {language === 'es' ? 'Especialización: ' : 'Specialization: '}
+                                      </span>
+                                      {achievement.replace(/^(Selected coursework:|Asignaturas seleccionadas:)\s*/i, '')}
+                                    </>
+                                  ) : achievement.includes("High Academic Performance") || achievement.includes("Mención") ? (
+                                    <div className="flex items-center gap-2 text-xs font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                                      <Award className="h-4 w-4 text-yellow-500" />
+                                      {achievement}
+                                    </div>
+                                  ) : achievement.includes("Final Degree Project") || achievement.includes("TFG") ? (
+                                    <div className="bg-white dark:bg-[#2a2d2f] border border-[#343a40]/20 dark:border-[#495057]/20 p-3 rounded-lg flex items-center justify-between group hover:border-[#343a40] dark:hover:border-[#495057] transition-all">
+                                      <div className="text-sm">
+                                        <p className="font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                                          {language === 'es' ? 'Proyecto Final: Sistema de Localización Híbrido' : 'Final Project: Hybrid Location System'}
+                                        </p>
+                                        <p className="text-[#495057] dark:text-[#adb5bd] text-xs">
+                                          {language === 'es' ? 'Combinando RF Fingerprinting y Sensor Fusion' : 'Combining RF Fingerprinting & Sensor Fusion'}
+                                        </p>
+                                      </div>
+                                      <div className="bg-[#343a40] dark:bg-[#495057] text-white font-black text-xs px-2 py-3 rounded text-center leading-none">
+                                        10<br/><span className="text-[8px] opacity-70">/10</span>
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <p>{achievement}</p>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          
+                          {item.details && (
+                            <p className="text-[#495057] dark:text-[#adb5bd] text-sm leading-relaxed mt-2">
+                              {item.details}
+                            </p>
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Volunteer Experience Card */}
+            {volunteerData && volunteerData.items.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="bg-gradient-to-br from-[#343a40] to-[#495057] dark:from-[#2a2d2f] dark:to-[#343a40] p-8 rounded-xl text-white overflow-hidden relative group"
+              >
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                  <Heart className="h-[120px] w-[120px]" />
+                </div>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <Heart className="h-8 w-8 text-[#f8f9fa]" />
+                    <h3 className="text-2xl font-bold">{volunteerData.title}</h3>
+                  </div>
+                  {volunteerData.items.map((item, index) => (
+                    <div key={index} className="flex flex-col md:flex-row justify-between gap-4">
+                      <div>
+                        <h4 className="text-lg font-bold">{item.title}</h4>
+                        <p className="text-[#adb5bd] font-medium">{item.description} | {item.date}</p>
+                        <p className="mt-3 text-sm text-gray-300 max-w-lg">
+                          {item.details}
+                        </p>
                       </div>
-                    ))}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Experience & Skills (Right Side - 5 cols) */}
+          <div className="md:col-span-5 space-y-6">
+            {/* Experience Card */}
+            {experienceData && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <Card className="bg-white dark:bg-[#2a2d2f] border border-[#e5e7eb] dark:border-[#495057] shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-3 mb-8">
+                      <div className="bg-[#343a40] dark:bg-[#495057] rounded-lg p-2">
+                        <Briefcase className="h-6 w-6 text-white" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                        {experienceData.title}
+                      </h3>
+                    </div>
+                    <div className="space-y-8">
+                      {experienceData.items.map((item, index) => (
+                        <div key={index} className="group">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            {item.date && item.date !== "Present" && item.date !== "Actualidad" && (
+                              <span className="bg-[#e9ecef] dark:bg-[#495057] text-[#495057] dark:text-[#adb5bd] text-[10px] font-black px-2 py-0.5 rounded uppercase">
+                                {item.date}
+                              </span>
+                            )}
+                            <h4 className="font-bold group-hover:text-[#343a40] dark:group-hover:text-[#495057] transition-colors text-[#343a40] dark:text-[#f8f9fa]">
+                              {item.title}
+                            </h4>
+                          </div>
+                          <p className="text-sm font-semibold text-[#495057] dark:text-[#adb5bd] mb-2">
+                            {item.description}
+                          </p>
+                          {item.details && (
+                            <p className="text-xs text-[#495057] dark:text-[#adb5bd] leading-relaxed">
+                              {item.details}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </CardContent>
                 </Card>
-              </div>
-              <div className="hidden sm:block sm:w-16"></div>
-            </motion.div>
-          ))}
+              </motion.div>
+            )}
+
+            {/* Certifications Cloud */}
+            {certificationsData && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
+                <Card className="bg-white dark:bg-[#2a2d2f] border border-[#e5e7eb] dark:border-[#495057] shadow-sm">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="bg-[#343a40] dark:bg-[#495057] rounded-lg p-2">
+                        <Award className="h-6 w-6 text-white" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#343a40] dark:text-[#f8f9fa]">
+                        {certificationsData.title}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {certificationsData.items[0]?.description?.split(', ').map((cert, index) => (
+                        <span
+                          key={index}
+                          className="px-3 py-1.5 bg-[#e9ecef] dark:bg-[#495057] rounded border border-[#e5e7eb] dark:border-[#6c757d] text-xs font-bold text-[#343a40] dark:text-[#f8f9fa] hover:bg-[#f8f9fa] dark:hover:bg-[#343a40] hover:border-[#343a40] dark:hover:border-[#495057] transition-all"
+                        >
+                          {cert.trim()}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* Languages & Mobility */}
+            {languagesData && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="bg-[#343a40] dark:bg-[#495057] p-8 rounded-xl text-white shadow-lg"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <Globe className="h-8 w-8 text-white" />
+                  <h3 className="text-2xl font-bold">
+                    {language === 'es' ? 'Idiomas' : 'Languages'}
+                  </h3>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between py-2 border-b border-white/10">
+                    <span className="text-sm font-semibold">English</span>
+                    <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">C1</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-white/10">
+                    <span className="text-sm font-semibold">Spanish</span>
+                    <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold opacity-70">NATIVE</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-white/10">
+                    <span className="text-sm font-semibold">German</span>
+                    <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold opacity-70">A2</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2">
+                    <span className="text-sm font-semibold">French</span>
+                    <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold opacity-70">A2</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </div>
         </div>
       </div>
     </section>
